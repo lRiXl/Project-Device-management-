@@ -1,0 +1,309 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f5;
+  color: #26352f;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.sidebar {
+  width: 240px;
+  background: #123d32;
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-size: 21px;
+  margin-bottom: 45px;
+}
+
+.sidebar h2 span {
+  color: #36c99a;
+}
+
+.menu-title {
+  font-size: 11px;
+  color: #9bb8ae;
+  margin-bottom: 15px;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: #d5e5df;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #008b65;
+  color: white;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  font-size: 12px;
+  color: #9bb8ae;
+  line-height: 1.8;
+}
+
+/* ОСНОВНАЯ ОБЛАСТЬ */
+
+.main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+.topbar h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.topbar p {
+  color: #81918a;
+  font-size: 14px;
+}
+
+.admin {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* СТРАНИЦЫ */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* СТАТИСТИКА */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.stat-card p {
+  color: #84918b;
+  font-size: 14px;
+}
+
+.stat-card h2 {
+  margin-top: 15px;
+  font-size: 32px;
+  color: #008b65;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.panel > p {
+  color: #84918b;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* ТАБЛИЦА */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 16px 10px;
+  border-bottom: 1px solid #edf0ee;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+th {
+  color: #84918b;
+  font-weight: normal;
+}
+
+/* СТАТУСЫ */
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.online {
+  background: #e0f7ec;
+  color: #008b65;
+}
+
+.offline {
+  background: #ffe7e7;
+  color: #d34d4d;
+}
+
+/* КНОПКИ */
+
+.action-btn {
+  border: none;
+  background: #008b65;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 3px;
+}
+
+.action-btn:hover {
+  background: #006d4e;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* КАРТОЧКИ УСТРОЙСТВ */
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+
+.device-card {
+  border: 1px solid #edf0ee;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.device-card h3 {
+  margin-bottom: 12px;
+}
+
+.device-card p {
+  color: #84918b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ОБНОВЛЕНИЯ */
+
+.update-item {
+  border: 1px solid #edf0ee;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 9px;
+}
+
+.progress {
+  height: 9px;
+  background: #e8eeeb;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #008b65;
+  transition: width 0.2s;
+}
+
+/* ЖУРНАЛ */
+
+.event {
+  padding: 15px 5px;
+  border-bottom: 1px solid #edf0ee;
+  font-size: 13px;
+}
+
+.event small {
+  display: block;
+  color: #84918b;
+  margin-top: 6px;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 750px) {
+  .app {
+      flex-direction: column;
+  }
+
+  .sidebar {
+      width: 100%;
+  }
+
+  .sidebar h2 {
+      margin-bottom: 20px;
+  }
+
+  .sidebar-bottom {
+      display: none;
+  }
+
+  .main {
+      padding: 18px;
+  }
+
+  .stats {
+      grid-template-columns: 1fr;
+  }
+
+  .topbar {
+      align-items: flex-start;
+      flex-direction: column;
+  }
+}

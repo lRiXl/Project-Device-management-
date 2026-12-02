@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>Device<span>Manager</span></h2>
+
+            <p class="menu-title">УПРАВЛЕНИЕ</p>
+
+            <button class="nav-btn active" data-page="dashboard">
+                Главная
+            </button>
+
+            <button class="nav-btn" data-page="devices">
+                Устройства
+            </button>
+
+            <button class="nav-btn" data-page="updates">
+                Обновления
+            </button>
+
+            <button class="nav-btn" data-page="logs">
+                Журнал событий
+            </button>
+
+            <div class="sidebar-bottom">
+                Система управления IoT
+                <br>
+                Версия 1.0
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="page-title">Главная панель</h1>
+                    <p>Мониторинг и управление устройствами</p>
+                </div>
+                <div class="admin">Администратор</div>
+            </header>
+
+            <!-- ГЛАВНАЯ -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <p>Всего устройств</p>
+                        <h2 id="total-count">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>В сети</p>
+                        <h2 id="online-count">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Не в сети</p>
+                        <h2 id="offline-count">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Состояние устройств</h2>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Название</th>
+                                    <th>Тип</th>
+                                    <th>Статус</th>
+                                    <th>Версия ПО</th>
+                                    <th>Действие</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="device-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- УСТРОЙСТВА -->
+
+            <section id="devices" class="page">
+
+                <div class="panel">
+                    <h2>Управление устройствами</h2>
+                    <p>Изменяйте состояние и настройки устройств.</p>
+
+                    <div id="device-cards" class="device-grid"></div>
+                </div>
+
+            </section>
+
+            <!-- ОБНОВЛЕНИЯ -->
+
+            <section id="updates" class="page">
+
+                <div class="panel">
+                    <h2>Обновление программного обеспечения</h2>
+
+                    <p>
+                        Проверка и установка обновлений прошивки устройств.
+                    </p>
+
+                    <div id="update-list"></div>
+                </div>
+
+            </section>
+
+            <!-- ЖУРНАЛ -->
+
+            <section id="logs" class="page">
+
+                <div class="panel">
+                    <h2>Журнал событий</h2>
+
+                    <div id="event-list"></div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
